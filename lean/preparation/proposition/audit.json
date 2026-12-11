@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At depth zero the row is just nonnegativity of the conditional mutual information given a. At depth one the expanded first defect has coefficient two.",
+      "clause": "preprint-row",
+      "conclusion": "The real coefficients of the main row are two to the depth minus one, one, the depth times two to that depth minus the depth, and the depth times two to that depth.",
+      "definitions": "The row uses two Ingleton expressions with the same first pair, adds the defect of a and subtracts the defect of b in the definition of S.",
+      "dependencies": "The row depends on the frozen information differences, Ingleton expression and defects. The Lean power and coefficient subtraction are both evaluated in the reals.",
+      "hypotheses": "The only profile assumptions are normalization and closure membership or the marginal entropy summability of a single joint law, according to the branch.",
+      "nonvacuity": "At each allowed depth the inequality can be evaluated on the entropy profile of a one point law or a law with a fair binary coordinate.",
+      "quantifiers": "For every real logarithm base greater than one, each entropy branch independently quantifies over all natural depths from one onward.",
+      "scope_and_credit": "Csirmaz posed this row in preprint Section Six, page six. The prose requests an inductive proof, while the Lean proposition specifies the uniform assertion to prove.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty blocks and terms sharing labels are handled by union and the zero empty coordinate without changing the information identity.",
+      "clause": "information",
+      "conclusion": "Setting the conditioning block to empty gives the paper’s ordinary mutual information formula. Conditioning on a uses the singleton for a.",
+      "definitions": "The four entropy terms of the conditional information have signs plus, plus, minus and minus. Concatenation in the text is finite set union in Lean.",
+      "dependencies": "Section Two on pages one and two defines entropy by blocks and extends mutual information as a real linear difference to general profiles.",
+      "hypotheses": "The information differences use one common entropy profile. Empty entropy is normalized in the closure branch and is zero for the empty marginal of a PMF.",
+      "nonvacuity": "For a fair binary x and an identical y, their unconditional mutual information is the entropy of that binary variable.",
+      "quantifiers": "The information function accepts three arbitrary blocks of the six fixed labels, and unconditional mutual information sets the conditioning block to empty.",
+      "scope_and_credit": "The definitions apply to the same six labels used by Csirmaz for the two Ingleton expressions and their conditional information defects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant auxiliary variable contributes zero defect. Coincident random variables can still occupy distinct label positions in the joint law.",
+      "clause": "ingleton-defects",
+      "conclusion": "The first defect uses the two conditional information terms with a and the second uses the corresponding terms with b. The combination adds the first and subtracts the second.",
+      "definitions": "Each Ingleton expression subtracts ordinary information of x and y and adds the two conditional terms and the unconditioned information of its remaining pair.",
+      "dependencies": "The expression in Section Five and the two defect definitions in Section Six both use the information differences from Section Two.",
+      "hypotheses": "The definitions are real linear expressions in the same entropy profile. The target imposes no exact conditional independence or separate positivity assumption on an Ingleton term.",
+      "nonvacuity": "If a equals a fair binary x and y and b are constant, the defect of a is positive and the defect of b vanishes.",
+      "quantifiers": "Both Ingleton expressions use the fixed x and y and take a and b or c and d as their remaining arguments. Each defect is evaluated at its specified singleton.",
+      "scope_and_credit": "The signed sum is the one printed by Csirmaz in arXiv version one. The separately registered journal formula uses a different combination and coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An alphabet of size one is allowed and gives coincident or constant readouts. The empty entropy is zero and does not take up a coordinate in the closure.",
+      "clause": "almost-entropic",
+      "conclusion": "Every member of the closure satisfies the very same preprint row for each positive integer depth under this branch of the target.",
+      "definitions": "A normalized nonnegative mass function on the sixfold finite product generates the entropy of each marginal by summing its natural log entropy atoms and changing base.",
+      "dependencies": "Section Two supplies the closure convention. The identification with finite alphabet generators uses marginals of one law and approximation in the finitely many block coordinates.",
+      "hypotheses": "Closure membership is tested on the sixty three nonempty coordinates with their Euclidean topology. One upper bound on the finite alphabet sizes allows separate padding by zero mass.",
+      "nonvacuity": "A one point joint law generates the zero entropy vector, and a two point joint law with a fair binary coordinate generates a nonzero vector.",
+      "quantifiers": "For each allowed base, the first branch ranges over every real profile on subsets of six labels with zero empty entropy and the required closed coordinate vector.",
+      "scope_and_credit": "The first branch spells out the six variable almost entropic domain implicit in the preprint’s use of entropy inequalities and its notation in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero masses have zero entropy atoms. A point mass and the empty block both have entropy zero, and the condition on the base makes the scale positive.",
+      "clause": "discrete-entropy",
+      "conclusion": "The resulting block entropy function is the input to the same preprint row, with coefficient one on the mutual information given a.",
+      "definitions": "The pushforward of the PMF by a block restriction is its marginal. Negated mass times natural log mass gives each entropy atom, and the reciprocal of the log of the base changes units.",
+      "dependencies": "Section Two interprets coordinates as standard Shannon entropy of discrete marginals. Mathlib supplies pushforward, the negated mass logarithm and summation of a summable family.",
+      "hypotheses": "Real entropy atoms must be summable in each block. Lean includes the empty block, whose singleton marginal has mass one and hence a summable zero atom.",
+      "nonvacuity": "A point mass or a finite binary joint law can be expressed as a single PMF and a joint readout. Both have summable entropy atoms on every block.",
+      "quantifiers": "The second branch quantifies over a sample type, six possibly different alphabet types, a single PMF and one joint readout, for every allowed base and positive depth.",
+      "scope_and_credit": "This is the discrete joint law interpretation in the source. The target makes its finite marginal entropy condition and its real logarithm scale explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f76be76837935fd62e5e9b34ac7c114192d62e108d6f1f7c325af2938e464d9",
+  "repository": "lean4human/L4H-20261211-031637-DE65-CsirmazPreprintIngletonEquationFour",
+  "reviewer_operation": "site-review-IHoXFIN_orPLNyy6oB-FAi1OQMcGhtiyoQ_S1bK7VOY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author asks for formal induction on the preprint row in Section Six, page six. The frozen text and Lean preserve the signed combination, each coefficient and the nonnegative direction. Sections Two and Five supply the information differences, the entropy domains and the Ingleton expression. The two Lean obligations carry the common row over the closure and finite entropy discrete profiles. The normalized entropy of the empty block and the positive change of logarithm base agree in both branches. The second question in the concluding paragraph asks separately whether symmetry can modify the proof of Theorem Nine.",
+  "source_digest": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788",
+  "target_id": "proposition"
+}
