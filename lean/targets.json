@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-031637-DE65-CsirmazPreprintIngletonEquationFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give an inductive proof that for every integer $k\\ge 1$ the following inequality holds for every six-variable almost-entropic profile and every discrete joint law with finite marginal entropies, in any fixed logarithm base $\\beta>1$.\n\n$$\n(2^k-1)S+I(x;y\\mid a)+(k2^k-k)A+k2^kB\\ge 0.\n$$",
+          "title": "Csirmaz’s preprint inequality for the sum of two Ingleton expressions",
+          "value": "A uniform bound on the sum of two Ingleton expressions would give an almost linear stability estimate as the two conditional information defects decrease."
+        },
+        "zh": {
+          "statement": "给出归纳证明，说明对每个整数 $k\\ge 1$、任意固定的对数底 $\\beta>1$，下列不等式对每个六变量几乎熵轮廓及每个各边缘熵有限的离散联合分布都成立。\n\n$$\n(2^k-1)S+I(x;y\\mid a)+(k2^k-k)A+k2^kB\\ge 0.\n$$",
+          "title": "Csirmaz 预印本关于两个 Ingleton 表达式之和的不等式",
+          "value": "对两个 Ingleton 表达式之和的统一界，会在两项条件互信息缺陷减小时给出近线性的稳定性估计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laszlo Csirmaz"
+        ],
+        "locator": "First version of arXiv preprint 2607.16773. Section Six, page six, equation (4), and the closing request for a formal inductive proof at every positive integer depth.",
+        "path": "README.md",
+        "prior_credit": "Laszlo Csirmaz posed the inequality in the first preprint. The earlier work of R. Matveev and A. Romashchenko on Ingleton stability motivated the question.",
+        "revision": "4aa4fd7514f193ad0a350dd72c159b02ef008f92",
+        "sha256": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788"
+      },
+      "state": "preparing",
+      "target_digest": "f94a55f1ba4cdde78e56cd4f79d66602528526975bf6fa80912b4ac99c151488"
+    }
+  }
 }
