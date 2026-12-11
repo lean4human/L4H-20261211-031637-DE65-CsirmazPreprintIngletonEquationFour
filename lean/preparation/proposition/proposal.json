@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Give an inductive proof that for every integer $k\\ge 1$ the following inequality holds for every six-variable almost-entropic profile and every discrete joint law with finite marginal entropies, in any fixed logarithm base $\\beta>1$.\n\n$$\n(2^k-1)S+I(x;y\\mid a)+(k2^k-k)A+k2^kB\\ge 0.\n$$",
+      "id": "preprint-row",
+      "lean_fragment": "    let twoPower : ℝ := 2 ^ k\n    0 ≤ (twoPower - 1) * S + info x y a +\n      ((k : ℝ) * twoPower - (k : ℝ)) * A + (k : ℝ) * twoPower * B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H(W)$ be the entropy coordinate of the block $W$ of the six labels $x,y,a,b,c,d$. Concatenation denotes union and $H(\\varnothing)=0$. Use the following definitions of mutual information and conditional mutual information.\n\n$$\nI(P;Q\\mid W)=H(PW)+H(QW)-H(W)-H(PQW),\\qquad I(P;Q)=I(P;Q\\mid\\varnothing).\n$$",
+      "id": "information",
+      "lean_fragment": "  let x : Finset (Fin 6) := {0}\n  let y : Finset (Fin 6) := {1}\n  let a : Finset (Fin 6) := {2}\n  let b : Finset (Fin 6) := {3}\n  let c : Finset (Fin 6) := {4}\n  let d : Finset (Fin 6) := {5}\n  let row := fun (H : Finset (Fin 6) → ℝ) (k : ℕ) =>\n    let info := fun (P Q W : Finset (Fin 6)) =>\n      H (P ∪ W) + H (Q ∪ W) - H W - H (P ∪ Q ∪ W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the Ingleton expression $G(p,q)$ sharing the first pair $x,y$, define the quantities in the inequality as follows.\n\n$$\n\\begin{aligned}\nG(p,q)&=-I(x;y)+I(x;y\\mid p)+I(x;y\\mid q)+I(p;q),\\\\\nA&=I(x;a\\mid y)+I(y;a\\mid x),\\\\\nB&=I(x;b\\mid y)+I(y;b\\mid x),\\\\\nS&=G(a,b)+G(c,d)+A-B.\n\\end{aligned}\n$$",
+      "id": "ingleton-defects",
+      "lean_fragment": "    let ingleton := fun P Q =>\n      -info x y ∅ + info x y P + info x y Q + info P Q ∅\n    let defect := fun Z => info x Z y + info y Z x\n    let A := defect a\n    let B := defect b\n    let S := ingleton a b + ingleton c d + A - B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The almost-entropic profiles form the Euclidean closure on the 63 nonempty-block coordinates of the entropy vectors of all six-variable joint laws with finite alphabets in the chosen base. The six finite alphabet sizes may vary independently.",
+      "id": "almost-entropic",
+      "lean_fragment": "  let finiteEntropy := fun (n : ℕ) (p : (Fin 6 → Fin n) → ℝ) (W : Finset (Fin 6)) =>\n    ∑ z : ((i : W) → Fin n),\n      Real.negMulLog (∑ ω : Fin 6 → Fin n, if W.restrict ω = z then p ω else 0)\n  let nonemptyBlocks := {W : Finset (Fin 6) // W.Nonempty}\n  let finiteEntropyVectors := fun (β : ℝ) =>\n    {h : nonemptyBlocks → ℝ |\n      ∃ (n : ℕ) (p : (Fin 6 → Fin n) → ℝ),\n        (∀ ω, 0 ≤ p ω) ∧ (∑ ω, p ω) = 1 ∧\n          ∀ W : nonemptyBlocks, h W = (Real.log β)⁻¹ * finiteEntropy n p W.val}\n  let entropyAtom := fun (Ω : Type v) (F : Fin 6 → Type u)\n      (p : PMF Ω) (f : Ω → ∀ i, F i) (W : Finset (Fin 6)) (z : (i : W) → F i) =>\n    Real.negMulLog ((p.map (fun ω => W.restrict (f ω))) z).toReal\n  exact ∀ (β : ℝ), 1 < β →\n    (∀ (H : Finset (Fin 6) → ℝ), H ∅ = 0 →\n      (fun W : nonemptyBlocks => H W.val) ∈ closure (finiteEntropyVectors β) →\n      ∀ (k : ℕ), 1 ≤ k → row H k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the discrete case, use one joint law for the six variables. Write $p_W$ for its marginal mass function on $W$ and assume that the entropy atoms $-p_W(z)\\log p_W(z)$ are summable for every nonempty $W$, with $0\\log 0=0$. Then $H(W)=(\\log\\beta)^{-1}\\sum_z -p_W(z)\\log p_W(z)$, where $\\log$ is the natural logarithm.",
+      "id": "discrete-entropy",
+      "lean_fragment": "  let entropyAtom := fun (Ω : Type v) (F : Fin 6 → Type u)\n      (p : PMF Ω) (f : Ω → ∀ i, F i) (W : Finset (Fin 6)) (z : (i : W) → F i) =>\n    Real.negMulLog ((p.map (fun ω => W.restrict (f ω))) z).toReal\n  exact ∀ (β : ℝ), 1 < β →\n    (∀ (H : Finset (Fin 6) → ℝ), H ∅ = 0 →\n      (fun W : nonemptyBlocks => H W.val) ∈ closure (finiteEntropyVectors β) →\n      ∀ (k : ℕ), 1 ≤ k → row H k) ∧\n    (∀ (Ω : Type v) (F : Fin 6 → Type u) (p : PMF Ω) (f : Ω → ∀ i, F i),\n      (∀ W : Finset (Fin 6), Summable (entropyAtom Ω F p f W)) →\n      ∀ (k : ℕ), 1 ≤ k →\n        row (fun W => (Real.log β)⁻¹ * tsum (entropyAtom Ω F p f W)) k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4aa4fd7514f193ad0a350dd72c159b02ef008f92",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the first preprint question by requiring the printed inequality at every positive integer depth, both on the six variable almost entropic closure and on the marginal entropy profile of each discrete joint law with finite marginal entropies.",
+      "credit": "Laszlo Csirmaz posed this inequality in the conclusion of the first arXiv preprint. Rostislav Matveev and Andrei Romashchenko supplied the earlier work on Ingleton stability that motivated it. The preprint records numerical tests through depth nine.",
+      "motivation": "Csirmaz asks whether an infinite sequence of information inequalities can sharpen the square root error bound for the sum of two Ingleton expressions to an almost linear bound when the conditional information defects are jointly small.",
+      "statement": "Give an inductive proof that for every integer $k\\ge 1$ the following inequality holds for every six-variable almost-entropic profile and every discrete joint law with finite marginal entropies, in any fixed logarithm base $\\beta>1$.\n\n$$\n(2^k-1)S+I(x;y\\mid a)+(k2^k-k)A+k2^kB\\ge 0.\n$$",
+      "title": "Csirmaz’s preprint inequality for the sum of two Ingleton expressions"
+    },
+    "zh": {
+      "contribution": "这份 Lean 陈述刻画预印本第一项开放问题，要求式（4）对所有正整数深度成立，适用于六变量几乎熵轮廓，以及各标签块边缘熵有限的每个离散联合分布。",
+      "credit": "Laszlo Csirmaz 在第一版预印本的结论中提出这族不等式。Rostislav Matveev 和 Andrei Romashchenko 关于 Ingleton 稳定性的工作是其研究背景。预印本记录了截至深度九的数值检查。",
+      "motivation": "Csirmaz 希望通过一族无穷多个信息不等式，在两项条件互信息缺陷同时得到控制时，将两个 Ingleton 表达式之和的平方根量级误差界改进为近线性误差界。",
+      "statement": "给出归纳证明，说明对每个整数 $k\\ge 1$、任意固定的对数底 $\\beta>1$，下列不等式对每个六变量几乎熵轮廓及每个各边缘熵有限的离散联合分布都成立。\n\n$$\n(2^k-1)S+I(x;y\\mid a)+(k2^k-k)A+k2^kB\\ge 0.\n$$",
+      "title": "Csirmaz 预印本关于两个 Ingleton 表达式之和的不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-031637-DE65-CsirmazPreprintIngletonEquationFour",
+  "review_scope": {
+    "boundary_cases": "Depth zero reduces to conditional mutual information. Depth one has coefficients one, two, one and one on the sum of Ingleton terms, the first defect, the second defect and the conditional mutual information. The empty block and zero mass each contribute zero entropy.",
+    "correspondence": {
+      "conclusion": "In both domains and at every positive depth, the sum of the printed four terms is nonnegative, with the conditional mutual information given the label a entering with coefficient one.",
+      "correspondence": "The Lean row expands exactly the four terms from page six. The six singletons encode the labels, and the final conjunction assigns the same row to each entropy domain.",
+      "definitions": "Sections Two and Five define the entropy profile, Euclidean closure, information differences and Ingleton expression. Section Six supplies the two defects and the signed combination of Ingleton terms.",
+      "hypotheses": "The frozen statement fixes six labels and a real logarithm base greater than one. It quantifies over normalized profiles in the entropy closure and over single discrete joint laws with finite block entropies.",
+      "reviewer": "site-review-IHoXFIN_orPLNyy6oB-FAi1OQMcGhtiyoQ_S1bK7VOY",
+      "scope": "The proposition registers the uniform validity asked for in the first open question. The frozen prose preserves the requested inductive method. The separate question about modifying the proof of Theorem Nine using the symmetry of a and b has its own source locator.",
+      "source_statement": "Section Six on page six of Laszlo Csirmaz’s arXiv preprint version one prints equation (4) and explicitly asks for its formal inductive proof at all positive integer depths."
+    },
+    "dependencies": "The mathematical definitions come from Sections Two, Five and Six of the same preprint. Lean uses Mathlib for finite sums, PMF pushforwards, real logarithms and topological closure.",
+    "domains": "The closure has one real coordinate per nonempty subset of six labels, with the zero empty coordinate restored. For a discrete law the readout assigns a value in the alphabet of each label to a sample from one PMF.",
+    "nonvacuity": "One point joint laws exist at every allowed base and give a normalized zero profile in both branches. Finite joint laws with a fair binary coordinate give nonzero profiles in the same domains.",
+    "preparer": "site-publication-4aa4fd7514f193ad0a350dd72c159b02ef008f92",
+    "reviewer": "site-review-IHoXFIN_orPLNyy6oB-FAi1OQMcGhtiyoQ_S1bK7VOY",
+    "source_sha256": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788",
+    "target_digest": "f94a55f1ba4cdde78e56cd4f79d66602528526975bf6fa80912b4ac99c151488"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laszlo Csirmaz"
+    ],
+    "locator": "First version of arXiv preprint 2607.16773. Section Six, page six, equation (4), and the closing request for a formal inductive proof at every positive integer depth.",
+    "path": "README.md",
+    "prior_credit": "Laszlo Csirmaz posed the inequality in the first preprint. The earlier work of R. Matveev and A. Romashchenko on Ingleton stability motivated the question.",
+    "revision": "4aa4fd7514f193ad0a350dd72c159b02ef008f92",
+    "sha256": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788"
+  },
+  "source_digest": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788",
+  "sources": {
+    "README.md": {
+      "sha256": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped BigOperators\n\nuniverse u v\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let x : Finset (Fin 6) := {0}\n  let y : Finset (Fin 6) := {1}\n  let a : Finset (Fin 6) := {2}\n  let b : Finset (Fin 6) := {3}\n  let c : Finset (Fin 6) := {4}\n  let d : Finset (Fin 6) := {5}\n  let row := fun (H : Finset (Fin 6) → ℝ) (k : ℕ) =>\n    let info := fun (P Q W : Finset (Fin 6)) =>\n      H (P ∪ W) + H (Q ∪ W) - H W - H (P ∪ Q ∪ W)\n    let ingleton := fun P Q =>\n      -info x y ∅ + info x y P + info x y Q + info P Q ∅\n    let defect := fun Z => info x Z y + info y Z x\n    let A := defect a\n    let B := defect b\n    let S := ingleton a b + ingleton c d + A - B\n    let twoPower : ℝ := 2 ^ k\n    0 ≤ (twoPower - 1) * S + info x y a +\n      ((k : ℝ) * twoPower - (k : ℝ)) * A + (k : ℝ) * twoPower * B\n  let finiteEntropy := fun (n : ℕ) (p : (Fin 6 → Fin n) → ℝ) (W : Finset (Fin 6)) =>\n    ∑ z : ((i : W) → Fin n),\n      Real.negMulLog (∑ ω : Fin 6 → Fin n, if W.restrict ω = z then p ω else 0)\n  let nonemptyBlocks := {W : Finset (Fin 6) // W.Nonempty}\n  let finiteEntropyVectors := fun (β : ℝ) =>\n    {h : nonemptyBlocks → ℝ |\n      ∃ (n : ℕ) (p : (Fin 6 → Fin n) → ℝ),\n        (∀ ω, 0 ≤ p ω) ∧ (∑ ω, p ω) = 1 ∧\n          ∀ W : nonemptyBlocks, h W = (Real.log β)⁻¹ * finiteEntropy n p W.val}\n  let entropyAtom := fun (Ω : Type v) (F : Fin 6 → Type u)\n      (p : PMF Ω) (f : Ω → ∀ i, F i) (W : Finset (Fin 6)) (z : (i : W) → F i) =>\n    Real.negMulLog ((p.map (fun ω => W.restrict (f ω))) z).toReal\n  exact ∀ (β : ℝ), 1 < β →\n    (∀ (H : Finset (Fin 6) → ℝ), H ∅ = 0 →\n      (fun W : nonemptyBlocks => H W.val) ∈ closure (finiteEntropyVectors β) →\n      ∀ (k : ℕ), 1 ≤ k → row H k) ∧\n    (∀ (Ω : Type v) (F : Fin 6 → Type u) (p : PMF Ω) (f : Ω → ∀ i, F i),\n      (∀ W : Finset (Fin 6), Summable (entropyAtom Ω F p f W)) →\n      ∀ (k : ℕ), 1 ≤ k →\n        row (fun W => (Real.log β)⁻¹ * tsum (entropyAtom Ω F p f W)) k)\n",
+    "state": "preparing",
+    "target_digest": "f94a55f1ba4cdde78e56cd4f79d66602528526975bf6fa80912b4ac99c151488"
+  },
+  "target_id": "proposition"
+}

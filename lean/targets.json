@@ -24,6 +24,30 @@
           "value": "对两个 Ingleton 表达式之和的统一界，会在两项条件互信息缺陷减小时给出近线性的稳定性估计。"
         }
       },
+      "review": {
+        "boundary_cases": "Depth zero reduces to conditional mutual information. Depth one has coefficients one, two, one and one on the sum of Ingleton terms, the first defect, the second defect and the conditional mutual information. The empty block and zero mass each contribute zero entropy.",
+        "correspondence": {
+          "conclusion": "In both domains and at every positive depth, the sum of the printed four terms is nonnegative, with the conditional mutual information given the label a entering with coefficient one.",
+          "correspondence": "The Lean row expands exactly the four terms from page six. The six singletons encode the labels, and the final conjunction assigns the same row to each entropy domain.",
+          "definitions": "Sections Two and Five define the entropy profile, Euclidean closure, information differences and Ingleton expression. Section Six supplies the two defects and the signed combination of Ingleton terms.",
+          "hypotheses": "The frozen statement fixes six labels and a real logarithm base greater than one. It quantifies over normalized profiles in the entropy closure and over single discrete joint laws with finite block entropies.",
+          "reviewer": "site-review-IHoXFIN_orPLNyy6oB-FAi1OQMcGhtiyoQ_S1bK7VOY",
+          "scope": "The proposition registers the uniform validity asked for in the first open question. The frozen prose preserves the requested inductive method. The separate question about modifying the proof of Theorem Nine using the symmetry of a and b has its own source locator.",
+          "source_statement": "Section Six on page six of Laszlo Csirmaz’s arXiv preprint version one prints equation (4) and explicitly asks for its formal inductive proof at all positive integer depths."
+        },
+        "dependencies": "The mathematical definitions come from Sections Two, Five and Six of the same preprint. Lean uses Mathlib for finite sums, PMF pushforwards, real logarithms and topological closure.",
+        "domains": "The closure has one real coordinate per nonempty subset of six labels, with the zero empty coordinate restored. For a discrete law the readout assigns a value in the alphabet of each label to a sample from one PMF.",
+        "evidence": {
+          "audit_sha256": "fbb346fffd2cf69e7f59b86d8fbf52da317061f0bbb14008ee7d88a6122dee03",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f76be76837935fd62e5e9b34ac7c114192d62e108d6f1f7c325af2938e464d9"
+        },
+        "nonvacuity": "One point joint laws exist at every allowed base and give a normalized zero profile in both branches. Finite joint laws with a fair binary coordinate give nonzero profiles in the same domains.",
+        "preparer": "site-publication-4aa4fd7514f193ad0a350dd72c159b02ef008f92",
+        "reviewer": "site-review-IHoXFIN_orPLNyy6oB-FAi1OQMcGhtiyoQ_S1bK7VOY",
+        "source_sha256": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788",
+        "target_digest": "f94a55f1ba4cdde78e56cd4f79d66602528526975bf6fa80912b4ac99c151488"
+      },
       "source": {
         "authors": [
           "Laszlo Csirmaz"
@@ -34,7 +58,7 @@
         "revision": "4aa4fd7514f193ad0a350dd72c159b02ef008f92",
         "sha256": "1890d30ecc703c9f9fce57a7a52bacd3742466329a17bb7842ff45d2fa6bf788"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f94a55f1ba4cdde78e56cd4f79d66602528526975bf6fa80912b4ac99c151488"
     }
   }
